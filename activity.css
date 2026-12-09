@@ -1,0 +1,33 @@
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.activity-open, .activity-form button {
+  min-height: 40px;
+  padding: 7px 15px;
+  border: 1px solid #8d191c;
+  border-radius: 999px;
+  background: #8d191c;
+  color: #fff3da;
+  font-weight: 800;
+  cursor: pointer;
+}
+.activity-open:hover, .activity-form button:hover { background: #641115; }
+.activity-open:disabled, .activity-form button:disabled { opacity: .65; cursor: wait; }
+.activity-entry { margin-top: 20px; padding-top: 16px; border-top: 1px solid #aa5a4a; }
+.activity-entry h3 { margin: 0 0 4px; font-size: 1.3rem; }
+.activity-mascot { margin: 0 0 14px; color: #6d4238; }
+.activity-record { margin: 0 0 14px; font-size: .875rem; font-weight: 750; }
+.activity-form label { display: block; margin-bottom: 5px; font-weight: 700; }
+.activity-code-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.activity-code-row input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #7d4e3b;
+  border-radius: 5px;
+  background: #fffaf0;
+  color: var(--ink);
+  font: inherit;
+}
+.activity-code-row input[aria-invalid="true"] { border-color: #b31b20; }
+#activity-message { margin: 8px 0 0; color: #70211e; }
+#activity-message:empty { display: none; }

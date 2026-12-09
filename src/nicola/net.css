@@ -1,0 +1,102 @@
+.net {
+  --space: #0c111c;
+  --metal: #141d2a;
+  --border: #3a5669;
+  --text: #ebf2f6;
+  --muted: #a7becc;
+  --cyan: #79f1ea;
+  --lime: #e7f868;
+  --alert: #ff9a97;
+  min-height: 100dvh;
+  color: var(--text);
+  background:
+    repeating-linear-gradient(0deg,#28536415 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse at 70% 8%, #243944, transparent 53%),
+    var(--space);
+}
+.net button {
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #1d2b38;
+  color: var(--text);
+  font-weight: 780;
+  cursor: pointer;
+}
+.net button:hover { border-color: var(--cyan); }
+.net button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.net button:disabled { opacity: .48; cursor: default; }
+.net button.net-primary { border-color: var(--lime); background: var(--lime); color: #202921; }
+.net button.net-primary:hover { background: #f2ffa1; }
+.net-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px max(16px, calc((100% - 1120px) / 2)); background: #101721; border-bottom: 1px solid var(--border); }
+.net-top span { font-size: .79rem; letter-spacing: .12em; font-weight: 850; text-align: center; }
+.net-top b, .net-kicker { color: var(--lime); }
+.net-shell { max-width: 1152px; margin: auto; padding: 24px 16px 35px; }
+.net-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 13px; margin-bottom: 15px; }
+.net-heading h1 { margin: 0; font-size: clamp(2.2rem, 5.6vw, 4.5rem); line-height: .96; letter-spacing: -.075em; }
+.net-kicker { margin: 0 0 5px; font-size: .8rem; letter-spacing: .15em; font-weight: 850; text-transform: uppercase; }
+.net-stages { display: flex; gap: 5px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.net-stages li { padding: 6px 9px; border: 1px solid var(--border); color: var(--muted); font-size: .79rem; font-weight: 750; }
+.net-stages [aria-current] { border-color: var(--lime); color: var(--lime); }
+.net-stages .net-cleared { border-color: #568b80; color: var(--cyan); }
+.net-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .7fr); gap: 14px; align-items: start; }
+.net-console, .net-side { min-width: 0; padding: clamp(10px, 2vw, 21px); border: 1px solid var(--border); background: #111a26df; }
+.net-console { border-top: 3px solid var(--lime); }
+.net-intro { display: grid; align-content: start; }
+.net-cover { width: 100%; aspect-ratio: 2.3; height: auto; object-fit: cover; border: 1px solid var(--border); }
+.net-intro h2 { margin: 13px 0 5px; }
+.net-intro p { margin: 0 0 14px; line-height: 1.45; color: var(--muted); }
+.net-hud { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.net-hud p { display: grid; gap: 3px; margin: 0; padding: 7px 8px; border: 1px solid var(--border); background: #192632; font-variant-numeric: tabular-nums; }
+.net-hud span { color: var(--muted); font-size: .78rem; font-weight: 740; }
+.net-hud strong { color: var(--cyan); font-size: clamp(1.05rem,3.8vw,1.55rem); line-height: 1; }
+.net-hud .net-critical { color: var(--alert); }
+.net-target { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin: 10px 0; color: var(--muted); font-size: .9rem; }
+.net-sequence { display: flex; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.net-sequence li { min-width: 25px; padding: 3px 6px; border: 1px solid var(--border); text-align: center; color: var(--text); font-weight: 850; }
+.net-sequence [aria-current] { border-color: var(--lime); color: var(--lime); }
+.net-sequence .net-acquired { background: var(--cyan); color: #102427; }
+.net-matrix { position: relative; }
+.net-matrix canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.net-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; padding: 5px; border: 1px solid var(--border); background: #0c1622; }
+.net .net-cell { position: relative; min-width: 0; height: clamp(43px, 7vw, 70px); padding: 0; font-size: clamp(.85rem, 3.2vw, 1.28rem); overflow: hidden; }
+.net-cell span { position: relative; z-index: 1; }
+.net .net-cell[data-tile="S"], .net .net-cell[data-tile="E"], .net .net-cell[data-tile="!"], .net .net-cell[data-tile="R"], .net .net-cell[data-tile="k"] { font-size: clamp(.66rem, 2.1vw, .87rem); }
+.net .net-cell[data-tile="#"] { background: repeating-linear-gradient(135deg,#223344 0 5px,#141c29 5px 10px); color: #a2b3c0; cursor: default; }
+.net .net-cell[data-tile="!"] { border-color: #ad6169; background: #472b40; color: var(--alert); }
+.net .net-cell[data-tile="R"], .net .net-cell[data-tile="k"], .net .net-cell[data-tile="d"], .net .net-cell[data-tile="D"] { color: #b8aaff; }
+.net .net-cell.net-visited { box-shadow: inset 0 0 24px #39837b45; }
+.net .net-cell.net-available { border-color: #6ea6a9; }
+.net .net-cell.net-activated { border-bottom-color: var(--cyan); border-bottom-width: 3px; }
+.net .net-cell.net-locked { color: #ffc098; }
+.net .net-cell[data-tile="n"].net-locked::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg,transparent 0 5px,#ae7c4140 5px 8px); }
+.net .net-cell.net-current { background: var(--lime); border-color: var(--lime); color: #192021; }
+.net-status { min-height: 2.5em; margin: 8px 0 5px; color: var(--text); line-height: 1.3; }
+.net-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.net-guide { display: grid; grid-template-columns: minmax(65px, 95px) 1fr; gap: 8px; align-items: center; }
+.net-cat { width: 100%; height: 115px; object-fit: cover; background: linear-gradient(140deg,#253841,#171e36); }
+.net-guide h2 { margin: 0 0 4px; color: var(--cyan); font-size: 1.05rem; }
+.net-guide p, .net-rules p { margin: 0; color: var(--muted); line-height: 1.4; }
+.net-rules { margin-top: 12px; }
+.net-rules summary { color: var(--lime); cursor: pointer; }
+.net-rules p { margin-top: 6px; }
+.net-legend { display: grid; gap: 4px; margin: 12px 0 0; }
+.net-legend > div { display: grid; grid-template-columns: 63px minmax(0, 1fr); gap: 6px; padding: 6px; border: 1px solid var(--border); }
+.net-legend dt { color: var(--cyan); font-size: .8rem; font-weight: 800; }
+.net-legend dd { margin: 0; color: var(--muted); font-size: .84rem; }
+.net-devices, .net-best, .net-medal { color: var(--lime); font-size: .9rem; }
+.net-dialog { width: min(94%, 520px); padding: 21px; border: 1px solid var(--cyan); background: #182332; color: var(--text); }
+.net-dialog h2 { margin: 0 0 10px; font-size: 1.65rem; }
+.net-dialog::backdrop { background: #080f18c9; }
+@media (max-width: 780px) {
+  .net-layout { grid-template-columns: minmax(0,1fr); }
+  .net-console, .net-side { padding: 10px; }
+  .net-side { display: grid; align-content: start; }
+}
+@media (max-width: 450px) {
+  .net-shell { padding-inline: 10px; }
+  .net-top span { display: none; }
+  .net-stages li { padding-inline: 5px; font-size: .72rem; }
+  .net-hud span { font-size: .72rem; }
+}

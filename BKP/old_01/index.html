@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a91618">
+  <meta name="description" content="Интерактивная открытка с семью напитками из игр и сериалов.">
+  <title>Кола-мультивселенная · Открытка-календарь</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <a class="brand" href="#top">
+        <span class="pull-tab" aria-hidden="true"></span>
+        <span>КОЛА<span class="brand-dot">.</span>КЛУБ</span>
+      </a>
+      <button class="sound-toggle" type="button" aria-label="Звук" aria-pressed="true" hidden>
+        <span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label" aria-hidden="true">Звук вкл.</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="poster" id="top">
+    <div class="poster-wave" aria-hidden="true"></div>
+    <div class="page-width poster-content">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow hero-kicker">Открытка-календарь</p>
+          <h1 id="page-title">КОЛА-<br>МУЛЬТИВСЕЛЕННАЯ</h1>
+          <p class="hero-copy">Открывай ячейки и заглядывай в миры, откуда приехали твои банки.</p>
+        </div>
+        <div class="edition-stamp" aria-label="7 миров и 7 напитков">
+          <span class="stamp-pip" aria-hidden="true">✦</span>
+          <span aria-hidden="true">7 миров</span>
+          <strong aria-hidden="true">7</strong>
+          <span aria-hidden="true">напитков</span>
+          <span class="stamp-pip" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <section class="calendar" aria-labelledby="calendar-title">
+        <div class="calendar-heading">
+          <h2 id="calendar-title">Коллекция</h2>
+          <p>Выбери ячейку</p>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <noscript><p>Включи JavaScript, чтобы открыть ячейки календаря.</p></noscript>
+          <aside class="birthday">
+            <div class="birthday-copy">
+              <p class="eyebrow">Праздничный выпуск</p>
+              <h2>С днём рождения!</h2>
+              <p>Охлади банку, потяни за колечко и выбери, с какого мира начать.</p>
+            </div>
+            <span class="birthday-star" aria-hidden="true">✷</span>
+          </aside>
+        </div>
+      </section>
+      <footer class="footer"><span>КОЛА.КЛУБ</span><span>Сделано специально для тебя</span></footer>
+    </div>
+  </main>
+
+  <template id="card-template">
+    <button class="card" type="button" aria-haspopup="dialog">
+      <span class="card-visual">
+        <img class="card-art" alt="" width="780" height="512" draggable="false">
+        <img class="card-cat" alt="" width="512" height="512" draggable="false">
+        <span class="card-number"></span>
+      </span>
+      <span class="card-caption">
+        <span class="card-text"><span class="card-title"></span><span class="card-world"></span></span>
+        <span class="card-open" aria-hidden="true">+</span>
+      </span>
+    </button>
+  </template>
+
+  <dialog class="detail" aria-labelledby="detail-title">
+    <div class="detail-inner">
+      <button class="detail-close" type="button" aria-label="Закрыть" autofocus>×</button>
+      <div class="detail-art">
+        <img class="detail-label" alt="" width="1354" height="880">
+        <img class="detail-cat" alt="" width="512" height="512">
+      </div>
+      <div class="detail-copy">
+        <p class="eyebrow detail-world"></p>
+        <h2 id="detail-title"></h2>
+        <p class="detail-description"></p>
+        <button class="play-preview" type="button"></button>
+        <p class="audio-status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,117 @@
+.ecola {
+  --serum: #18192b;
+  --panel: #282641;
+  --line: #72617c;
+  --text: #fff0dd;
+  --muted: #d3c4d2;
+  --peach: #ffc795;
+  --mint: #b4f1be;
+  min-height: 100dvh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 87% 1%, #79485e, transparent 53%),
+    repeating-linear-gradient(130deg,#bf82951b 0 1px,transparent 1px 9px),
+    var(--serum);
+}
+.ecola button {
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #9a7f96;
+  border-radius: 6px;
+  background: #373051;
+  color: var(--text);
+  font: inherit;
+  font-weight: 780;
+  cursor: pointer;
+}
+.ecola button:hover { border-color: var(--peach); }
+.ecola button:disabled { opacity: .53; cursor: default; }
+.ecola :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ecola button.ecola-primary {
+  border-color: #ffceaa;
+  background: linear-gradient(120deg,#ffddab 0%,#ffb291 100%);
+  color: #312337;
+  font-weight: 930;
+  box-shadow: 0 3px 0 #9c5e65;
+}
+.ecola button.ecola-primary:hover { background: #ffe2c0; }
+.ecola-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px max(16px, calc((100% - 1300px) / 2));
+  border-bottom: 2px solid #805d76;
+  background: #221e32;
+}
+.ecola-top span { font-size: .79rem; letter-spacing: .12em; font-weight: 850; text-align: center; }
+.ecola-top b, .ecola-kicker { color: var(--peach); }
+.ecola-shell { max-width: 1332px; margin: auto; padding: 24px 16px 35px; }
+.ecola-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+.ecola-heading h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 4.2rem); line-height: .96; letter-spacing: -.075em; }
+.ecola-kicker { margin: 0 0 5px; font-size: .8rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 830; }
+.ecola-wanted { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 5px 10px; border: 1px solid #9e7489; border-radius: 6px; background: #3a2c46; }
+.ecola-wanted span { font-size: .83rem; font-weight: 780; }
+.ecola-wanted strong { color: var(--peach); letter-spacing: .11em; }
+.ecola-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(248px, .34fr); align-items: start; gap: 13px; }
+.ecola-board, .ecola-side { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #27233d; }
+.ecola-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 7px; }
+.ecola-hud > div { min-width: 0; padding: 6px 8px; border: 1px solid #756181; border-radius: 5px; background: #342d4c; }
+.ecola-hud dt { color: var(--muted); font-size: .78rem; font-weight: 760; }
+.ecola-hud dd { margin: 1px 0 0; color: var(--peach); line-height: 1.2; font-weight: 900; font-size: clamp(.9rem, 2.4vw, 1.35rem); }
+.ecola-hud dd.ecola-alert { color: #ff9a97; }
+.ecola-screen { position: relative; height: clamp(265px, 36vw, 481px); border: 2px solid #a48ba5; border-radius: 5px; isolation: isolate; overflow: hidden; background: #29263d; }
+.ecola-city { display: block; width: 100%; height: 100%; }
+.ecola-radar { position: absolute; z-index: 1; pointer-events: none; right: 7px; top: 7px; padding: 3px; border: 1px solid #cda4ac; border-radius: 4px; background: #151929; }
+.ecola-radar canvas { display: block; width: clamp(94px, 14vw, 168px); height: auto; }
+.ecola-brief {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  padding: 13px;
+  background: linear-gradient(90deg, #1d142caa, #1d142c25);
+}
+.ecola-brief > div { max-width: min(390px, 100%); padding: 14px; border: 1px solid #9d8297; border-left: 4px solid var(--peach); border-radius: 4px; background: #242135ed; }
+.ecola-brief h2 { margin: 3px 0; font-size: clamp(1.45rem, 3.2vw, 2.4rem); line-height: 1.04; letter-spacing: -.045em; }
+.ecola-mission { margin: 7px 0 11px; color: var(--muted); line-height: 1.35; }
+.ecola:not([data-driving]) .ecola-radar { visibility: hidden; }
+.ecola-touch { display: none; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.ecola-touch :is(div, button) { touch-action: none; }
+.ecola-touch > div { display: flex; gap: 5px; }
+.ecola .ecola-touch button { padding-inline: 8px; min-width: 44px; user-select: none; }
+.ecola .ecola-boost { background: #6b3b58; color: #ffe0bb; }
+.ecola-status { margin: 8px 0 0; min-height: 1.25em; color: var(--muted); }
+.ecola-status:empty { display: none; }
+.ecola-guide { display: grid; grid-template-columns: 63px minmax(0, 1fr); align-items: center; gap: 8px; padding: 7px; border-left: 4px solid var(--peach); background: #3b2c4c; }
+.ecola-cat { width: 100%; height: 83px; object-fit: cover; background: #281e3a; }
+.ecola-guide h2 { margin: 0 0 5px; color: var(--peach); font-size: 1.03rem; }
+.ecola-guide p { margin: 0; font-size: .91rem; line-height: 1.35; }
+.ecola-keys { display: grid; gap: 5px; margin: 11px 0; }
+.ecola-keys > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px; padding: 4px 5px; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.ecola-keys dd { margin: 0; }
+.ecola-keys kbd { display: inline-block; padding: 1px 4px; border: 1px solid var(--line); border-radius: 3px; background: #362d48; color: var(--mint); }
+.ecola-rules, .ecola-best { color: var(--muted); font-size: .89rem; }
+.ecola-rules summary { color: var(--peach); cursor: pointer; }
+.ecola-rules p { margin: 6px 0; line-height: 1.4; }
+.ecola-best { color: var(--mint); margin: 8px 0 0; }
+.ecola-dialog { width: min(94%, 520px); padding: 20px; border: 1px solid #bba1b7; border-radius: 8px; background: #302641; color: var(--text); }
+.ecola-dialog::backdrop { background: #140f22cb; }
+.ecola-dialog h2 { margin: 0 0 12px; font-size: 1.65rem; }
+.ecola-report-copy { line-height: 1.45; }
+.ecola-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+@media (max-width: 850px) {
+  .ecola-layout { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .ecola-heading { margin-bottom: 11px; }
+}
+@media (any-pointer: coarse), (max-width: 760px) {
+  .ecola[data-driving] .ecola-touch { display: flex; }
+}
+@media (max-width: 480px) {
+  .ecola-top span { display: none; }
+  .ecola-shell { padding-inline: 8px; }
+  .ecola-hud > div { padding: 5px 3px; }
+  .ecola-hud dt { font-size: .69rem; }
+  .ecola-board { padding: 6px; }
+}

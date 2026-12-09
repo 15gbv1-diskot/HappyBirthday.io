@@ -1,0 +1,169 @@
+.vault-v2 {
+  --night: #111512;
+  --panel: #1b221c;
+  --line: #39483a;
+  --text: #edf2e8;
+  --muted: #a4b5a4;
+  --acid: #d3ef91;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 42% 0, #263728 0, transparent 70%), var(--night);
+  color: var(--text);
+}
+.vault-v2 button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #536651;
+  border-radius: 7px;
+  background: #232d24;
+  color: var(--text);
+  font-weight: 720;
+  cursor: pointer;
+}
+.vault-v2 button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.vault-v2 button:hover { border-color: var(--acid); }
+.vault-v2 button:disabled { opacity: .52; cursor: default; }
+.vault-v2 button.v2-primary { background: var(--acid); color: #172315; border-color: transparent; font-weight: 900; }
+.vault-v2 button.v2-primary:hover { background: #e3fbb1; }
+.v2-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px max(16px, calc((100% - 1300px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: #101611d9;
+}
+.v2-top span { font-size: .79rem; letter-spacing: .13em; font-weight: 800; text-align: center; }
+.v2-top b { color: var(--acid); }
+.v2-wrap { max-width: 1332px; margin: auto; padding: 22px 16px 35px; }
+.v2-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 17px; }
+.v2-kicker { margin: 0 0 6px; color: var(--acid); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+.v2-heading h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 4.2rem); line-height: .96; letter-spacing: -.075em; }
+.v2-day { max-width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: #222c20; color: var(--acid); font-weight: 760; }
+.v2-intro { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 15px; }
+.v2-intro-scene {
+  margin: 0;
+  min-height: 375px;
+  border: 1px solid #485243;
+  border-radius: 10px;
+  background: #272d23 url("../../assets/image/calendar/vault-rooms.webp") center / cover;
+}
+.v2-intro-copy { border: 1px solid var(--line); border-radius: 10px; padding: 20px; background: var(--panel); }
+.v2-intro-cat { width: 140px; height: 140px; display: block; object-fit: cover; }
+.v2-intro-copy h2 { margin: 0; color: var(--acid); }
+.v2-intro-copy p { margin: 8px 0 14px; line-height: 1.5; }
+.v2-best:empty { display: none; }
+.v2-resources, .v2-result-stock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.v2-resources > div, .v2-result-stock > div { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+.v2-resources span, .v2-result-stock span { font-weight: 720; color: var(--muted); }
+.v2-resources strong, .v2-result-stock strong { color: var(--acid); font-size: clamp(1.05rem, 2.4vw, 1.65rem); font-variant-numeric: tabular-nums; }
+.v2-resources i { font-style: normal; opacity: .7; }
+.v2-resources small { color: var(--muted); line-height: 1.3; }
+.v2-resources .v2-deficit { border-color: #bf745c; background: #422b24; }
+.v2-resources .v2-deficit strong { color: #ffbaaa; }
+.v2-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .55fr);
+  grid-template-areas: "scene console" "scene expedition" "scene footer";
+  grid-template-rows: auto auto 1fr;
+  gap: 10px 13px;
+  align-items: start;
+}
+.v2-scene { grid-area: scene; padding: 8px; border: 1px solid var(--line); border-radius: 9px; background: #141a16; }
+.v2-doors { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; padding: 0 2px 6px 10px; color: #b0bea9; font-size: .83rem; font-weight: 820; }
+.v2-doors span::before { content: ""; display: inline-block; vertical-align: middle; width: 8px; height: 8px; margin-right: 7px; background: var(--acid); border-radius: 100%; box-shadow: 0 0 10px #d3ef916a; }
+.v2-floor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 13px;
+  row-gap: 8px;
+  background: repeating-linear-gradient(0deg,#222923 0 5px,#3c493d 5px 6px,#17211b 6px 9px);
+}
+.vault-v2 .v2-room {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1.64;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 8px;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: left;
+  background-image: url("../../assets/image/calendar/vault-rooms.webp");
+  background-size: 200% 200%;
+}
+.v2-room::before { position: absolute; content: ""; inset: 36% 0 0; z-index: -1; background: linear-gradient(transparent, #07120dee); }
+.v2-room[data-job="food"] { background-position: left top; }
+.v2-room[data-job="water"] { background-position: right top; }
+.v2-room[data-job="power"] { background-position: left bottom; }
+.v2-room[data-job="workshop"] { background-position: right bottom; }
+.v2-room.v2-staffed { border-color: #9cbd7d; }
+.v2-room-label { font-weight: 900; line-height: 1.12; }
+.v2-room-output { font-size: .8rem; font-weight: 650; color: #d6e5c4; }
+.v2-room-workers { position: absolute; display: flex; gap: 5px; inset: auto 8px 31% auto; }
+.v2-operator, .v2-portrait { position: relative; display: block; width: 22px; height: 35px; color: #e2bd82; flex: 0 0 auto; }
+.v2-operator::before, .v2-portrait::before { content: ""; position: absolute; display: block; width: 58%; aspect-ratio: 1; background: #dbb593; border: 2px solid #211e19; border-top: 5px solid currentColor; top: 0; left: 21%; border-radius: 43%; }
+.v2-operator::after, .v2-portrait::after { content: ""; display: block; position: absolute; width: 88%; height: 55%; bottom: 1px; left: 6%; background: currentColor; border-radius: 30% 30% 18% 18%; border: 2px solid #20251c; box-shadow: inset 0 -7px #1217115c, 0 2px 4px #0b130eaa; }
+[data-color="blue"] .v2-portrait, .v2-operator[data-color="blue"] { color: #83b9d1; }
+[data-color="mint"] .v2-portrait, .v2-operator[data-color="mint"] { color: #a4c284; }
+[data-color="coral"] .v2-portrait, .v2-operator[data-color="coral"] { color: #e19a84; }
+.v2-working .v2-operator { animation: v2-work 210ms ease-in-out alternate 3; }
+.v2-working .v2-room.v2-staffed { animation: v2-light 275ms ease-in-out alternate 2; }
+.v2-scene.is-storm .v2-doors span::before { background: #f7865c; box-shadow: 0 0 12px #f7865c; }
+@keyframes v2-work { to { translate: 4px -3px; } }
+@keyframes v2-light { to { filter: brightness(1.35); } }
+.v2-console { grid-area: console; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.v2-brief { display: grid; grid-template-columns: 61px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 7px; border-left: 3px solid var(--acid); background: #283329; }
+.v2-brief img { width: 100%; height: 79px; object-fit: cover; }
+.v2-brief strong { color: var(--acid); }
+.v2-brief p { margin: 3px 0; font-size: .9rem; line-height: 1.35; }
+.v2-console h2, .v2-expedition h2 { margin: 12px 0 6px; font-size: 1.02rem; }
+.v2-roster { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vault-v2 .v2-resident { display: flex; align-items: center; gap: 8px; padding: 6px; text-align: left; }
+.v2-resident strong, .v2-resident small { display: block; }
+.v2-resident small { font-size: .78rem; color: var(--muted); line-height: 1.2; }
+.v2-resident span { min-width: 0; }
+.v2-resident[aria-pressed="true"], .v2-routes [aria-pressed="true"], .v2-cola[aria-pressed="true"] { border-color: var(--acid); background: #343e29; }
+.v2-instruction { min-height: 1.25em; font-size: .875rem; line-height: 1.28; color: #d4dfca; margin: 8px 0; }
+.v2-assignment, .v2-dialog-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.v2-assignment button { font-size: .81rem; }
+.v2-help { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+.v2-help summary { color: var(--acid); cursor: pointer; }
+.v2-help p { margin: 5px 0; }
+.v2-expedition { grid-area: expedition; }
+.v2-routes { display: flex; gap: 6px; flex-wrap: wrap; }
+.v2-routes button { flex: 1 1 180px; text-align: left; }
+.v2-routes strong, .v2-routes small { display: block; }
+.v2-routes small { margin-top: 2px; color: var(--muted); }
+.v2-footer { grid-area: footer; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.v2-warning { margin: 0; color: var(--muted); }
+.v2-footer:has(.v2-warning) .v2-primary { flex: 0 0 auto; }
+.v2-dialog { width: min(94%, 490px); padding: 20px; border: 1px solid #698163; border-radius: 10px; background: #222c23; color: var(--text); box-shadow: 0 15px 70px #080f0ab0; }
+.v2-dialog::backdrop { background: #050a08ba; }
+.v2-dialog h2 { margin: 0 0 9px; font-size: 1.65rem; }
+.v2-result, .v2-tomorrow { line-height: 1.45; }
+.v2-result-crew { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 12px; margin: 0 0 12px; padding: 0; list-style: none; }
+.v2-result-crew li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.v2-result-crew span { color: var(--muted); font-size: .83rem; }
+.v2-tomorrow:empty { display: none; }
+@media (max-width: 800px) {
+  .v2-workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "console" "scene" "expedition" "footer"; grid-template-rows: none; }
+  .v2-intro { grid-template-columns: 1fr; }
+  .v2-intro-scene { min-height: clamp(180px, 45vw, 315px); }
+}
+@media (max-width: 480px) {
+  .v2-top span { display: none; }
+  .v2-resources > div { padding: 6px; }
+  .v2-resources small { font-size: .7rem; }
+  .vault-v2 .v2-room { min-height: 109px; padding: 5px; }
+  .v2-room-output { font-size: .7rem; }
+  .v2-doors span { font-size: .72rem; }
+  .v2-outside { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-working .v2-room, .v2-working .v2-operator { animation: none; }
+}

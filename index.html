@@ -7,7 +7,8 @@
   <meta name="description" content="Интерактивная открытка с семью напитками из игр и сериалов.">
   <title>Кола-мультивселенная · Открытка-календарь</title>
   <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./activity.css">
+  <script src="./app.js" type="module"></script>
 </head>
 <body>
   <header class="masthead">
@@ -61,6 +62,7 @@
       <footer class="footer"><span>КОЛА.КЛУБ</span><span>Сделано специально для тебя</span></footer>
     </div>
   </main>
+  <div id="game-screen" hidden></div>
 
   <template id="card-template">
     <button class="card" type="button" aria-haspopup="dialog">
@@ -79,6 +81,7 @@
   <dialog class="detail" aria-labelledby="detail-title">
     <div class="detail-inner">
       <button class="detail-close" type="button" aria-label="Закрыть" autofocus>×</button>
+      <div class="drink-panel">
       <div class="detail-art">
         <img class="detail-label" alt="" width="1354" height="880">
         <img class="detail-cat" alt="" width="512" height="512">
@@ -87,10 +90,102 @@
         <p class="eyebrow detail-world"></p>
         <h2 id="detail-title"></h2>
         <p class="detail-description"></p>
-        <button class="play-preview" type="button"></button>
+        <div class="detail-actions">
+          <button class="activity-open" type="button" aria-expanded="false" aria-controls="activity-entry">Играть</button>
+          <button class="play-preview" type="button"></button>
+        </div>
         <p class="audio-status" role="status"></p>
+        <section class="activity-entry" id="activity-entry" aria-labelledby="activity-title" hidden>
+          <h3 id="activity-title"></h3>
+          <p class="activity-mascot"></p>
+          <p class="activity-record" hidden></p>
+          <form class="activity-form">
+            <label for="activity-code">Код из ячейки календаря</label>
+            <div class="activity-code-row">
+              <input id="activity-code" type="text" required maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="activity-message">
+              <button type="submit">Открыть игру</button>
+            </div>
+          </form>
+          <p id="activity-message" role="status"></p>
+        </section>
+      </div>
       </div>
     </div>
   </dialog>
+
+  <template id="bonk-template">
+    <div class="bonk">
+      <header class="bonk-top">
+        <button class="bonk-back" type="button">← К календарю</button>
+        <span>КОЛА.КЛУБ <b>/</b> TEAM FORTRESS 2</span>
+        <button class="bonk-pause" type="button" disabled>Пауза</button>
+      </header>
+      <main class="bonk-shell">
+        <div class="bonk-header">
+          <p class="eyebrow">Team Fortress 2 · Bonk!</p>
+          <h1>Оборона склада Bonk!</h1>
+        </div>
+        <div class="bonk-layout">
+          <div class="bonk-field">
+            <img class="bonk-cover" width="1354" height="880" alt="">
+            <div class="bonk-board" hidden>
+              <dl class="bonk-hud">
+                <div><dt>Волна</dt><dd class="bonk-wave"></dd></div>
+                <div><dt>Детали</dt><dd class="bonk-budget"></dd></div>
+                <div><dt>Прочность ворот</dt><dd class="bonk-health"></dd></div>
+              </dl>
+              <div class="bonk-map">
+                <canvas class="bonk-2d" width="840" height="538" aria-hidden="true"></canvas>
+                <canvas class="bonk-3d" aria-hidden="true"></canvas>
+                <div class="bonk-pads" role="group" aria-label="Площадки для обороны"></div>
+              </div>
+              <p class="bonk-legend">Синий и оранжевый — маршруты роботов. Справа ворота склада.</p>
+              <p class="bonk-rendering" role="status"></p>
+            </div>
+          </div>
+          <aside class="bonk-side">
+            <div class="bonk-guide">
+              <img class="bonk-cat" alt="" width="90" height="100">
+              <div><strong>Жуж-Бонк</strong><p class="bonk-tip"></p></div>
+            </div>
+            <details class="bonk-rules">
+              <summary>Правила игры</summary>
+              <p>Выбери площадку и поставь бойца. Во время волны бойцы автоматически защищают позиции. За роботов и за завершение волны начисляются детали. Между волнами ставь новых защитников и улучшай уже нанятых.</p>
+              <p>Банка Bonk! ускоряет выбранного бойца на четыре секунды, один раз за волну. Робот у ворот снимает одну единицу прочности, тяжёлый — две. Склад должен пережить пять волн.</p>
+            </details>
+            <p class="bonk-best" hidden></p>
+            <button class="bonk-start bonk-primary" type="button">Подготовить оборону</button>
+            <ul class="bonk-incoming" aria-label="Состав следующей волны" hidden></ul>
+            <section class="bonk-config" aria-label="Расстановка и улучшения" hidden>
+              <p class="bonk-selection"></p>
+              <div class="bonk-build">
+                <button type="button" data-turret="scout">Разведчик <small>Быстрый урон · 42 детали</small></button>
+                <button type="button" data-turret="soldier">Ракетчик <small>Урон по группе · 56 деталей</small></button>
+                <button type="button" data-turret="heavy">Тяжеловес <small>Плотный огонь · 60 деталей</small></button>
+                <button type="button" data-turret="engineer">Инженер <small>Замедление и поддержка · 34 детали</small></button>
+              </div>
+              <button class="bonk-upgrade" type="button" hidden>Улучшить · 32 детали</button>
+            </section>
+            <p class="bonk-status" role="status" aria-atomic="true"></p>
+            <div class="bonk-controls">
+              <button class="bonk-primary bonk-go" type="button" hidden>Начать волну</button>
+              <button class="bonk-boost" type="button" hidden>Bonk! · ускорить</button>
+              <button class="bonk-speed" type="button" aria-pressed="false" hidden>Темп ×1</button>
+              <button class="bonk-replay bonk-primary" type="button" hidden>Сыграть ещё раз</button>
+            </div>
+          </aside>
+        </div>
+        <dialog class="bonk-dialog" aria-labelledby="bonk-pause-title">
+          <h2 id="bonk-pause-title">Пауза</h2>
+          <div class="bonk-controls">
+            <button class="bonk-resume bonk-primary" type="button">Продолжить</button>
+            <button class="bonk-restart" type="button">Начать заново</button>
+            <button class="bonk-music" type="button"></button>
+            <button class="bonk-exit" type="button">К календарю</button>
+          </div>
+        </dialog>
+      </main>
+    </div>
+  </template>
 </body>
 </html>

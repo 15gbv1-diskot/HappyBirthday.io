@@ -1,0 +1,111 @@
+.bloxy {
+  --night: #152038;
+  --panel: #21304c;
+  --line: #546380;
+  --text: #fff3dc;
+  --muted: #c4cfdf;
+  --amber: #ffce75;
+  --mint: #bcf2cf;
+  min-height: 100dvh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 9% 0,#334971 0,transparent 58%),
+    repeating-linear-gradient(45deg,#90a6c313 0 1px,transparent 1px 9px),
+    var(--night);
+}
+.bloxy button, .bloxy select {
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #7283a3;
+  border-radius: 6px;
+  background: #293a5a;
+  color: var(--text);
+  font: inherit;
+  font-weight: 780;
+}
+.bloxy button { cursor: pointer; }
+.bloxy button:hover { border-color: var(--amber); }
+.bloxy button:disabled { opacity: .53; cursor: default; }
+.bloxy :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.bloxy button.bloxy-primary { background: var(--amber); border-color: transparent; color: #242135; font-weight: 900; box-shadow: 0 3px 0 #b66c43; }
+.bloxy button.bloxy-primary:hover { background: #ffe2a6; }
+.bloxy-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px max(16px, calc((100% - 1300px) / 2));
+  border-bottom: 2px solid #6b7896;
+  background: #14213a;
+}
+.bloxy-top span { font-size: .79rem; letter-spacing: .12em; font-weight: 850; text-align: center; }
+.bloxy-kicker, .bloxy-top b { color: var(--amber); }
+.bloxy-shell { max-width: 1332px; margin: auto; padding: 24px 16px 35px; }
+.bloxy-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
+.bloxy-heading h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 4.2rem); line-height: .96; letter-spacing: -.075em; }
+.bloxy-kicker { margin: 0 0 5px; font-size: .8rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 830; }
+.bloxy-stages { display: flex; flex-wrap: wrap; gap: 5px; padding: 0; margin: 0; list-style: none; }
+.bloxy-stages li { padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: #202b45; color: var(--muted); font-size: .81rem; font-weight: 780; }
+.bloxy-stages .bloxy-done { border-color: #638877; color: var(--mint); }
+.bloxy-stages [aria-current] { border-color: var(--amber); color: var(--amber); }
+.bloxy-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(248px, .34fr); align-items: start; gap: 13px; }
+.bloxy-game, .bloxy-aside { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #1a2842; }
+.bloxy-hud { display: grid; grid-template-columns: 1fr 1fr 1fr 1.3fr; gap: 6px; margin: 0 0 7px; }
+.bloxy-hud > div { min-width: 0; padding: 6px 8px; border: 1px solid #596887; border-radius: 5px; background: #263650; }
+.bloxy-hud dt { color: var(--muted); font-size: .78rem; font-weight: 760; }
+.bloxy-hud dd { margin: 1px 0 0; color: var(--amber); line-height: 1.2; font-weight: 900; font-size: clamp(.9rem, 2.4vw, 1.35rem); }
+.bloxy-screen { position: relative; height: clamp(229px, 35vw, 465px); border: 2px solid #7d8aa4; border-radius: 5px; isolation: isolate; overflow: hidden; background: #15253b; }
+.bloxy-screen canvas { display: block; width: 100%; height: 100%; }
+.bloxy-intro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 15px; background: #0c1932a8; text-align: center; }
+.bloxy-intro h2 { margin: 0; font-size: clamp(1.35rem, 3.8vw, 2.65rem); line-height: 1; letter-spacing: -.04em; }
+.bloxy-intro p { width: min(390px, 100%); margin: 0 0 5px; color: #f0dfc7; }
+.bloxy-touch { display: none; gap: 10px; justify-content: space-between; margin: 8px 0 0; }
+.bloxy-touch :is(button, div) { touch-action: none; }
+.bloxy-touch > div { display: flex; gap: 4px; }
+.bloxy .bloxy-touch button { min-width: 44px; padding-inline: 8px; user-select: none; }
+.bloxy-touch-move button { font-size: 1.15rem; }
+.bloxy .bloxy-boost { background: #5b4530; color: #ffe6aa; }
+.bloxy[data-playing][data-controls="shown"] .bloxy-touch { display: flex; }
+.bloxy-status { color: var(--muted); margin: 8px 0 2px; min-height: 1.35em; line-height: 1.25; }
+.bloxy-status:empty { display: none; }
+.bloxy-guide { display: grid; grid-template-columns: 63px minmax(0, 1fr); align-items: center; gap: 8px; padding: 7px; border-left: 4px solid var(--amber); background: #273955; }
+.bloxy-cat { width: 100%; height: 83px; object-fit: cover; background: #182945; }
+.bloxy-guide h2 { margin: 0 0 5px; color: var(--amber); font-size: 1.06rem; }
+.bloxy-guide p { margin: 0; color: var(--text); font-size: .91rem; line-height: 1.35; }
+.bloxy-keys { display: grid; gap: 5px; margin: 11px 0; }
+.bloxy-keys > div { min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px; padding: 4px 5px; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.bloxy-keys dd { margin: 0; }
+.bloxy-keys kbd { display: inline-block; padding: 1px 4px; border: 1px solid var(--line); border-radius: 3px; background: #243650; color: var(--mint); }
+.bloxy-help { color: var(--muted); font-size: .89rem; }
+.bloxy-help summary { color: var(--amber); cursor: pointer; }
+.bloxy-help p { margin: 6px 0; line-height: 1.4; }
+.bloxy-best { color: var(--mint); margin: 8px 0 0; font-size: .9rem; }
+.bloxy-dialog { width: min(94%, 520px); padding: 20px; border: 1px solid #9aaccd; border-radius: 8px; background: #253653; color: var(--text); }
+.bloxy-dialog::backdrop { background: #0b1325cb; }
+.bloxy-dialog h2 { margin: 0 0 12px; font-size: 1.65rem; }
+.bloxy-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.bloxy-setting { display: grid; gap: 4px; margin-bottom: 10px; font-size: .91rem; }
+.bloxy-stars { margin: 0; color: var(--amber); font-size: 2.2rem; letter-spacing: .12em; }
+.bloxy-score { line-height: 1.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .bloxy-result[open] .bloxy-stars { animation: bloxy-reveal 440ms cubic-bezier(.2,.8,.25,1.3) both; }
+  @keyframes bloxy-reveal {
+    from { opacity: 0; transform: translateY(8px) scale(.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+@media (max-width: 850px) {
+  .bloxy-layout { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .bloxy-heading { margin-bottom: 11px; }
+}
+@media (any-pointer: coarse), (max-width: 760px) {
+  .bloxy[data-playing]:not([data-controls="hidden"]) .bloxy-touch { display: flex; }
+}
+@media (max-width: 480px) {
+  .bloxy-top span { display: none; }
+  .bloxy-shell { padding-inline: 8px; }
+  .bloxy-hud > div { padding: 5px 4px; }
+  .bloxy-hud dt { font-size: .7rem; }
+  .bloxy-stages li { padding-inline: 5px; font-size: .71rem; }
+  .bloxy-game { padding: 6px; }
+}
