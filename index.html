@@ -8,6 +8,7 @@
   <title>Кола-мультивселенная · Открытка-календарь</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./activity.css">
+  <link rel="stylesheet" href="./src/greeting.css">
   <script src="./app.js" type="module"></script>
 </head>
 <body>
@@ -63,6 +64,28 @@
     </div>
   </main>
   <div id="game-screen" hidden></div>
+
+  <dialog class="greeting" aria-label="Поздравление с днём рождения">
+    <div class="greeting-curtain">
+      <div class="greeting-gate">
+        <p class="greeting-brand">КОЛА.КЛУБ</p>
+        <h2>Для тебя</h2>
+        <p class="greeting-status" role="status">Загружаю поздравление…</p>
+        <button class="greeting-play" type="button" disabled>Открыть поздравление</button>
+      </div>
+      <div class="greeting-scene" hidden>
+        <div class="greeting-copy">
+          <p class="greeting-brand">КОЛА.КЛУБ</p>
+          <h2>С днём <br>рождения!</h2>
+        </div>
+        <figure class="greeting-portrait">
+          <img alt="Портрет именинника" width="960" height="1280">
+        </figure>
+      </div>
+      <audio class="greeting-audio" preload="auto"></audio>
+      <button class="greeting-skip" type="button">К календарю</button>
+    </div>
+  </dialog>
 
   <template id="card-template">
     <button class="card" type="button" aria-haspopup="dialog">

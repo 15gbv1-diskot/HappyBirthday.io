@@ -1,4 +1,5 @@
 import { gameRecord, saveProfile } from "./src/profile.js";
+import { mountGreeting } from "./src/greeting.js";
 
 const worlds = [
   {
@@ -37,13 +38,15 @@ const worlds = [
     sound: "TeamFortress2.mp3",
   },
   {
-    id: "simpsons", activity: "Смена в магазине Апу", mascot: "Апужик",
+    id: "simpsons", activity: "Смена в магазине Апу", mascot: "Апужик", loadGame: () => import("./src/buzz/game.js"),
+    gameStyle: "./src/buzz/buzz.css",
     world: "Симпсоны", drink: "Buzz Cola", tab: "Simpsons", cat: "Simpsons", label: "Buzz Cola",
     description: "Кот из Спрингфилда занял диван. Принеси Buzz Cola и устраивайся рядом.",
     sound: "simpsons.mp3",
   },
   {
-    id: "futurama", activity: "Экспресс-доставка Slurm", mascot: "Жуж Фрай",
+    id: "futurama", activity: "Экспресс-доставка Slurm", mascot: "Жуж Фрай", loadGame: () => import("./src/slurm/game.js"),
+    gameStyle: "./src/slurm/slurm.css",
     world: "Футурама", drink: "Slurm", tab: "Futurama", cat: "Futurama", label: "slurm",
     description: "Кот из службы доставки привёз партию Slurm. Банка доехала целой, хоть маршрут и пролегал через космос.",
     sound: "futurama.mp3",
@@ -53,6 +56,7 @@ const worlds = [
 const cardTemplate = document.querySelector("#card-template");
 const birthday = document.querySelector(".birthday");
 const dialog = document.querySelector(".detail");
+const greeting = document.querySelector(".greeting");
 const activityButton = dialog.querySelector(".activity-open");
 const activityEntry = dialog.querySelector(".activity-entry");
 const activityForm = dialog.querySelector(".activity-form");
@@ -102,7 +106,7 @@ function renderCard(world, index) {
   card.querySelector(".card-title").textContent = world.drink;
   card.querySelector(".card-world").textContent = world.world;
   card.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && soundEnabled && !dialog.open) {
+    if (event.pointerType === "mouse" && soundEnabled && !dialog.open && !greeting.open) {
       void playPreview(world, "hover");
     }
   });
@@ -395,3 +399,4 @@ dialog.addEventListener("close", () => {
 birthday.before(...worlds.map(renderCard));
 setSound(soundEnabled);
 soundToggle.hidden = false;
+mountGreeting(greeting, () => document.querySelector(".brand").focus({ preventScroll: true }));
